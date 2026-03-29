@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LastBite 🍎</title>
+</head>
+<body>
+
+    <h1>🍎 LastBite</h1>
+    <p>Never waste food again.</p>
+
+    <hr>
+
+    <h2>Add Product</h2>
+    <input type="text" id="productName" placeholder="Product name">
+    <input type="date" id="expiryDate">
+    <button onclick="addProduct()">Add</button>
+
+    <hr>
+
+    <h2>My Products</h2>
+    <ul id="productList"></ul>
+
+    <script>
+        let products = [];
+
+        function addProduct() {
+            const name = document.getElementById('productName').value;
+            const date = document.getElementById('expiryDate').value;
+            
+            if (!name || !date) return;
+
+            products.push({ name, date });
+            renderList();
+
+            document.getElementById('productName').value = '';
+            document.getElementById('expiryDate').value = '';
+        }
+
+        function renderList() {
+            const list = document.getElementById('productList');
+            list.innerHTML = '';
+
+            products.forEach(p => {
+                const today = new Date();
+                const expiry = new Date(p.date);
+                const diff = Math.ceil((expiry - today) / (1000 * 60 * 60 * 24));
+
+                let status = '';
+                if (diff <= 0) status = '🔴 Expired!';
+                else if (diff <= 2) status = '🟡 ' + diff + ' days left!';
+                else status = '🟢 ' + diff + ' days left';
+
+                list.innerHTML += `<li>${p.name} — ${p.date} — ${status}</li>`;
+            });
+        }
+    </script>
+
+</body>
+</html>
